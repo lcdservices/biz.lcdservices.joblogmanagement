@@ -9,17 +9,17 @@
  * @see http://wiki.civicrm.org/confluence/display/CRMDOC/API+Architecture+Standards
  */
 function _civicrm_api3_job_log_Purge_spec(&$spec) {
-  $spec['days_retained'] = array (
+  $spec['days_retained'] = [
     'api.required' => 1,
     'api.default' => 90,
     'title' => ts('Days retained'),
     'type' => CRM_Utils_Type::T_INT,
-  );
-  $spec['api_call'] = array (
+  ];
+  $spec['api_call'] = [
     'api.default' => 'all',
     'title' => ts('API call'),
     'type' => CRM_Utils_Type::T_STRING,
-  );
+  ];
 }
 
 /**
@@ -46,11 +46,11 @@ function civicrm_api3_job_log_Purge($params) {
 
       // Let's get the job_id based on the above info
       try {
-        $result = civicrm_api3('Job', 'get', array(
+        $result = civicrm_api3('Job', 'get', [
           'sequential' => 1,
           'api_entity' => $apiEntity,
           'api_action' => $apiAction,
-        ));
+        ]);
       }
       catch (CiviCRM_API3_Exception $e) {
         $error = $e->getMessage();
